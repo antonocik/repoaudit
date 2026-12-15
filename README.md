@@ -56,8 +56,8 @@ The failure modes are predictable:
 
 Prebuilt binaries for Linux and Windows are attached to every
 [release](https://github.com/antonocik/repoaudit/releases). Unpack, put
-`repoaudit` on your `PATH`, done. macOS builds run on the same tag, but runners
-are scarce — when none is available, install with cargo below.
+`repoaudit` on your `PATH`, done. On macOS use cargo below: the release workflow
+skips it because no macOS runner was ever assigned to the job.
 
 Or with cargo:
 

@@ -11,8 +11,9 @@ jobs:
   build:
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
-    # macOS runners are scarce: a queue timeout must not mark the release failed.
-    continue-on-error: ${{ matrix.optional == true }}
+    # macOS is deliberately absent: four jobs across macos-latest, 14 and 13 sat
+    # queued without a runner ever being assigned and were cancelled. Add
+    # aarch64-apple-darwin and x86_64-apple-darwin back if your account has them.
     strategy:
       fail-fast: false
       matrix:
@@ -20,14 +21,6 @@ jobs:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             archive: tar.gz
-          - os: macos-14
-            target: aarch64-apple-darwin
-            archive: tar.gz
-            optional: true
-          - os: macos-13
-            target: x86_64-apple-darwin
-            archive: tar.gz
-            optional: true
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             archive: zip
