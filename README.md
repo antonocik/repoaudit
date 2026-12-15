@@ -1,5 +1,9 @@
 # repoaudit
 
+[![CI](https://github.com/antonocik/repoaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/antonocik/repoaudit/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/antonocik/repoaudit)](https://github.com/antonocik/repoaudit/releases)
+[![license](https://img.shields.io/github/license/antonocik/repoaudit)](./LICENSE)
+
 **Your GitHub profile is a portfolio. This tool reads it like a hiring manager would.**
 
 Point it at any username. It counts the repos with no code, the ones with no
@@ -49,6 +53,12 @@ The failure modes are predictable:
 `repoaudit` finds those in one request and tells you what to do first.
 
 ## Install
+
+Prebuilt binaries for Linux, macOS (arm64 and x86_64) and Windows are on the
+[releases page](https://github.com/antonocik/repoaudit/releases). Unpack, put
+`repoaudit` on your `PATH`, done.
+
+Or with cargo:
 
 ```bash
 cargo install --git https://github.com/antonocik/repoaudit
