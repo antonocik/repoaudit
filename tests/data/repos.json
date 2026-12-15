@@ -1,0 +1,97 @@
+[
+  {
+    "name": "binpeek",
+    "description": "Reads the structure of a binary: headers, strings, entropy",
+    "fork": false,
+    "archived": false,
+    "size": 40,
+    "language": "Rust",
+    "topics": [
+      "rust",
+      "cli",
+      "binary"
+    ],
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "pushed_at": "2026-12-10T00:00:00Z",
+    "homepage": "https://github.com/antonocik/binpeek",
+    "stargazers_count": 3
+  },
+  {
+    "name": "hexview",
+    "description": "Hex dump, byte search and byte level diff",
+    "fork": false,
+    "archived": false,
+    "size": 30,
+    "language": "Rust",
+    "topics": [
+      "rust",
+      "cli"
+    ],
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "pushed_at": "2026-12-11T00:00:00Z",
+    "homepage": null,
+    "stargazers_count": 0
+  },
+  {
+    "name": "linux",
+    "description": "Placeholder repo that claims a famous name",
+    "fork": false,
+    "archived": false,
+    "size": 0,
+    "language": null,
+    "topics": [],
+    "license": null,
+    "pushed_at": "2023-01-01T00:00:00Z",
+    "homepage": null,
+    "stargazers_count": 0
+  },
+  {
+    "name": "old-scripts",
+    "description": "Scripts from a previous job, kept for reference",
+    "fork": false,
+    "archived": false,
+    "size": 12,
+    "language": "Shell",
+    "topics": [
+      "shell"
+    ],
+    "license": null,
+    "pushed_at": "2022-05-01T00:00:00Z",
+    "homepage": null,
+    "stargazers_count": 0
+  },
+  {
+    "name": "react",
+    "description": "Upstream fork, kept for a patch I never sent",
+    "fork": true,
+    "archived": false,
+    "size": 9000,
+    "language": "JavaScript",
+    "topics": [],
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "pushed_at": "2026-01-01T00:00:00Z",
+    "homepage": null,
+    "stargazers_count": 0
+  },
+  {
+    "name": "legacy-crm",
+    "description": "Old CRM, archived on purpose",
+    "fork": false,
+    "archived": true,
+    "size": 500,
+    "language": "PHP",
+    "topics": [
+      "php"
+    ],
+    "license": null,
+    "pushed_at": "2021-01-01T00:00:00Z",
+    "homepage": null,
+    "stargazers_count": 0
+  }
+]
