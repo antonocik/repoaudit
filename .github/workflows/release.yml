@@ -11,6 +11,8 @@ jobs:
   build:
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
+    # macOS runners are scarce: a queue timeout must not mark the release failed.
+    continue-on-error: ${{ matrix.optional == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -21,9 +23,11 @@ jobs:
           - os: macos-latest
             target: aarch64-apple-darwin
             archive: tar.gz
+            optional: true
           - os: macos-latest
             target: x86_64-apple-darwin
             archive: tar.gz
+            optional: true
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             archive: zip

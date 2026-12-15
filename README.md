@@ -54,9 +54,10 @@ The failure modes are predictable:
 
 ## Install
 
-Prebuilt binaries for Linux, macOS (arm64 and x86_64) and Windows are on the
-[releases page](https://github.com/antonocik/repoaudit/releases). Unpack, put
-`repoaudit` on your `PATH`, done.
+Prebuilt binaries for Linux and Windows are attached to every
+[release](https://github.com/antonocik/repoaudit/releases). Unpack, put
+`repoaudit` on your `PATH`, done. macOS builds run on the same tag, but runners
+are scarce — when none is available, install with cargo below.
 
 Or with cargo:
 
