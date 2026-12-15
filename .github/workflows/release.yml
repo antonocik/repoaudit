@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            archive: tar.gz
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            archive: tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Test
+        run: cargo test --all-targets
+
+      - name: Build
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Package (unix)
+        if: matrix.archive == 'tar.gz'
+        run: tar -czf repoaudit-${{ matrix.target }}.tar.gz -C target/${{ matrix.target }}/release repoaudit
+
+      - name: Package (windows)
+        if: matrix.archive == 'zip'
+        run: 7z a repoaudit-${{ matrix.target }}.zip target/${{ matrix.target }}/release/repoaudit.exe
+
+      - name: Upload
+        uses: softprops/action-gh-release@v2
+        with:
+          files: repoaudit-${{ matrix.target }}.${{ matrix.archive }}
+          generate_release_notes: true
+          body: |
+            Reads a GitHub profile like a portfolio and scores it.
+
+            ```
+            cargo install --git https://github.com/antonocik/repoaudit
+            repoaudit <user>
+            ```
+
+            Prebuilt binaries are attached below: unpack, put `repoaudit` on your
+            PATH, done. No token needed for a read-only audit.
